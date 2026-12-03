@@ -1,3 +1,12 @@
+import ctypes
+
+try:
+    ctypes.windll.shcore.SetProcessDpiAwareness(2)
+except Exception:
+    try:
+        ctypes.windll.user32.SetProcessDPIAware()
+    except Exception:
+        pass
 import pyautogui
 import cv2
 import numpy as np
@@ -137,7 +146,7 @@ def verify_target(template, x, y, w, h):
     try:
         reg_x, reg_y = int(x - w//2), int(y - h//2)
         screenshot = pyautogui.screenshot(region=(reg_x, reg_y, w, h))
-        check_screen = cv2.cvtColor(np.array(screenshot), cv2.COLOR_BGR2GRAY)
+        check_screen = cv2.cvtColor(np.array(screenshot), cv2.COLOR_RGB2GRAY)
 
         result = cv2.matchTemplate(check_screen, template, cv2.TM_CCOEFF_NORMED)
         _, max_val, _, _ = cv2.minMaxLoc(result)
@@ -191,7 +200,7 @@ try:
             continue
 
         screenshot = pyautogui.screenshot()
-        screen = cv2.cvtColor(np.array(screenshot), cv2.COLOR_BGR2GRAY)
+        screen = cv2.cvtColor(np.array(screenshot), cv2.COLOR_RGB2GRAY)
 
         found_any = False
         clicked_positions.clear()
