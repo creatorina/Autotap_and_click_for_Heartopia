@@ -1,74 +1,39 @@
 @echo off
-title AUTO TAP BOT LAUNCHER
-color 0A
-cls
+title AUTO TAP - HEARTOPIA
+cd /d "%~dp0"
 
-echo =================================================
-echo     AUTO TAP LAUNCHER BY YOUTUBE CR FAUZI 08
-echo =================================================
-echo.
+echo =====================================
+echo   AUTO TAP HEARTOPIA by cr fauzi 08
+echo =====================================
 
-:: ===============================
-:: CEK PYTHON
-:: ===============================
-python --version >nul 2>&1
-IF %ERRORLEVEL% NEQ 0 (
-    echo Python Not Found!
-    echo Install Python 3.13 First!.
+python --version
+if errorlevel 1 (
+    echo ERROR: Python belum terinstall.
     pause
-    exit
+    exit /b 1
 )
 
-:: ===============================
-:: CEK FLAG FILE
-:: ===============================
-IF EXIST dependency_check.flag (
-    echo Dependency Already check.
-    echo.
-    goto RUN
-)
-
-echo Checking dependency ...
 echo.
+echo Checking and installing dependencies...
 
-:: Upgrade pip silent
-python -m pip install --upgrade pip >nul 2>&1
+python -m pip install --upgrade pip
+if errorlevel 1 goto ERROR
 
-:: ===============================
-:: INSTALL + STATUS
-:: ===============================
-
-echo Checking Keyboard...
-python -m pip install keyboard >nul 2>&1 && echo Keyboard  : Ready!
-
-echo Checking Pillow...
-python -m pip install Pillow >nul 2>&1 && echo Keyboard  : Ready!
-
-echo Checking pyscreeze...
-python -m pip install pyscreeze >nul 2>&1 && echo Keyboard  : Ready!
-
-echo Checking PyAutoGUI...
-python -m pip install pyautogui >nul 2>&1 && echo PyAutoGUI : Ready!
-
-echo Checking OpenCV...
-python -m pip install opencv-python >nul 2>&1 && echo OpenCV   : Ready!
-
-echo Checking NumPy...
-python -m pip install numpy >nul 2>&1 && echo NumPy    : Ready!
-
-echo Checking Watchdog...
-python -m pip install watchdog >nul 2>&1 && echo Watchdog : Ready!
+python -m pip install --upgrade pyautogui opencv-python numpy keyboard watchdog pillow
+if errorlevel 1 goto ERROR
 
 echo.
-echo Dependency Finish Check.
-echo.
+echo All dependencies ready!
+echo Starting Auto Tap...
 
-:: Buat flag agar tidak cek lagi
-echo checked > dependency_check.flag
-
-:RUN
-echo RUNING AUTO TAP...
-echo.
 python auto_tap.py
 
 pause
+exit /b 0
+
+:ERROR
+echo.
+echo INSTALLATION FAILED!
+echo Check your internet connection or Python installation.
+pause
+exit /b 1
