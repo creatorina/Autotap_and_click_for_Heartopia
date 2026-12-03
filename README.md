@@ -1,6 +1,8 @@
 
 Skrip ini adalah alat otomasi berbasis Python yang dirancang khusus untuk mempermudah aktivitas dalam permainan *Heartopia*. Fokus utamanya adalah mendeteksi objek tertentu di layar secara *real-time* dan melakukan aksi (klik mouse atau penekanan tombol keyboard) secara otomatis. Skrip ini sangat dinamis karena dilengkapi dengan fitur *Watchdog* yang memungkinkan pengguna memperbarui target (gambar template) atau mengedit logika skrip tanpa harus memberhentikan atau memuat ulang program secara manual.
 
+DOWNLOAD ZIP SOURCECODE
+
 **Fitur Utama:**
 
 * **Deteksi Gambar Presisi:** Menggunakan pustaka OpenCV untuk mencocokkan template gambar di folder `templates` dengan apa yang muncul di layar.
