@@ -24,4 +24,8 @@ Secara teknis, skrip ini bekerja melalui alur berikut:
     * Dalam **Mode Key**, skrip akan mengirimkan perintah tekan tombol (contohnya 'F') sesuai jumlah yang diatur.
 6. **Monitoring Real-time:** Secara bersamaan, thread *Watchdog* memantau folder. Jika Anda menambah gambar baru ke folder `templates`, skrip akan langsung mengenalinya tanpa gangguan pada proses yang sedang berjalan.
 
+
+Catataan : 
+jika anda ingin bermain snow sculp usahan di folder template hanya ada icon snow agar proses sculp lebbih cepat
+
 ### **created by youtube CR FAUZI 08 powered by Ai**
